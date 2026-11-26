@@ -272,7 +272,8 @@ fun Context.checkAppIconColor() {
 }
 
 fun Context.toggleAppIconColor(appId: String, colorIndex: Int, color: Int, enable: Boolean) {
-    val className = "${appId.removeSuffix(".debug")}.activities.SplashActivity${appIconColorStrings[colorIndex]}"
+    val namespace = if (appId == "com.example.ringtone_goofer") "org.fossify.phone" else appId.removeSuffix(".debug")
+    val className = "$namespace.activities.SplashActivity${appIconColorStrings[colorIndex]}"
     val state = if (enable) COMPONENT_ENABLED_STATE_ENABLED else COMPONENT_ENABLED_STATE_DISABLED
     try {
         packageManager.setComponentEnabledSetting(ComponentName(appId, className), state, PackageManager.DONT_KILL_APP)

@@ -105,14 +105,15 @@ fun Activity.appLaunched(appId: String) {
                 toggleAppIconColor(appId, index, color, false)
             }
 
-            val defaultClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity"
+            val namespace = if (baseConfig.appId == "com.example.ringtone_goofer") "org.fossify.phone" else baseConfig.appId.removeSuffix(".debug")
+            val defaultClassName = "$namespace.activities.SplashActivity"
             packageManager.setComponentEnabledSetting(
                 ComponentName(baseConfig.appId, defaultClassName),
                 PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
                 PackageManager.DONT_KILL_APP
             )
 
-            val orangeClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity.Green"
+            val orangeClassName = "$namespace.activities.SplashActivity.Green"
             packageManager.setComponentEnabledSetting(
                 ComponentName(baseConfig.appId, orangeClassName),
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
@@ -638,7 +639,11 @@ fun BaseSimpleActivity.launchCallIntent(recipient: String, handle: PhoneAccountH
             }
 
             if (isDefaultDialer()) {
-                val packageName = if (baseConfig.appId.contains(".debug", true)) "org.fossify.phone.debug" else "org.fossify.phone"
+                val packageName = when {
+                    baseConfig.appId == "com.example.ringtone_goofer" -> baseConfig.appId
+                    baseConfig.appId.contains(".debug", true) -> "org.fossify.phone.debug"
+                    else -> "org.fossify.phone"
+                }
                 val className = "org.fossify.phone.activities.DialerActivity"
                 setClassName(packageName, className)
             }
